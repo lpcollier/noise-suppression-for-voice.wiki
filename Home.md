@@ -1,28 +1,36 @@
 Walk through for installation on Raspberry Pi to create an "insert" turnkey processor:
 
 ### Install required packages
+```sh
 sudo apt install cmake
 sudo apt install ecasound
+```
 
 ### Build the plugin 
+```sh
 wget https://github.com/werman/noise-suppression-for-voice/archive/master.zip
 unzip master.zip 
 cd noise-suppression-for-voice-master/
 cmake -Bbuild-rpi -H. -DCMAKE_BUILD_TYPE=Release
 cd build-rpi/
 make
+```
 
 ### Install the plugin
+```sh
 sudo cp bin/ladspa/librnnoise_ladspa.so /usr/local/lib/ladspa
 export LADSPA_PATH=$LADSPA_PATH:/usr/local/lib/ladspa:/usr/lib/ladspa
 echo "ladspa-register" | ecasound -c
+```
 
 ### Get alsa working
 
 At this stage you will need to get ALSA working for whatever audio device you want to use. I used a generic USB audio adapter with stereo headphone and microphone input and output. I turned the mic gain down to minimum (zero dB) and the headphone up to maximum (zero dB) to approximate a line in and out. I set the USB device to be the default input and output for ALSA.
 
 ### To process sound from input to output:
+```sh
 ecasound -i alsa -o alsa -el:noise_suppressor_stereo,10
+```
 
 The final figure is the threshold for gating the audio, as a percentage. I used a low number to avoid the signal cutting in and out.
 

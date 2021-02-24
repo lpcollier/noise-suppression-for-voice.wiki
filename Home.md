@@ -1,6 +1,6 @@
 Walk through for installation on Raspberry Pi to create an "insert" turnkey processor:
 
-###Install required packages
+### Install required packages
 sudo apt install cmake
 sudo apt install ecasound
 

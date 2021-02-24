@@ -25,7 +25,7 @@ echo "ladspa-register" | ecasound -c
 
 ### Get alsa working
 
-At this stage you will need to get ALSA working for whatever audio device you want to use. I used a generic USB audio adapter with stereo headphone and microphone input and output. I turned the mic gain down to minimum (zero dB) and the headphone up to maximum (zero dB) to approximate a line in and out. I set the USB device to be the default input and output for ALSA.
+At this stage you will need to [get ALSA working](https://wiki.archlinux.org/index.php/Advanced_Linux_Sound_Architecture) for whatever audio device you want to use. I used a generic USB audio adapter with stereo headphone and microphone input and output. I turned the mic gain down to minimum (zero dB) and the headphone up to maximum (zero dB) to approximate a line in and out. I set the USB device to be the default input and output for ALSA.
 
 ### To process sound from input to output:
 ```sh
@@ -33,6 +33,9 @@ ecasound -i alsa -o alsa -el:noise_suppressor_stereo,10
 ```
 
 The final figure is the threshold for gating the audio, as a percentage. I used a low number to avoid the signal cutting in and out.
+
+You can also use the [advanced options for ecasound](https://ecasound.seul.org/ecasound/Documentation/examples.html) to choose your input and output device, change sample frequencies and use various routing options.
+
 
 ## Additional options
 

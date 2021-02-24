@@ -49,5 +49,8 @@ I followed [these instructions](https://diode.io/raspberry%20pi/running-forever-
 
 ### UPS Hat
 
-I used one of the UPS hats available so that in the event of power loss the Pi will automatically shut down. This turns it into a true turnkey audio processor.
+I used one of the [UPS hats](https://uk.pi-supply.com/products/pijuice-standard) available so that in the event of power loss the Pi will automatically shut down. This, together with a startup script, turns it into a true turnkey audio processor.
 
+### Running headless
+
+This stumped me for a while - if you boot the Pi headless, the audio devices may change their order as the HDMI audio will no longer be detected.
